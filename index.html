@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日の筋トレメニュー</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-color: #f3f4f6;
+            --text-color: #1f2937;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            color: #111827;
+            letter-spacing: 1px;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 16px;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            min-height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+            border: 2px solid #fcd34d;
+        }
+
+        #result {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #b45309;
+            line-height: 1.4;
+            transition: all 0.3s ease;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        #result.animating {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 9999px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.4);
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.5);
+        }
+
+        button:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 4px -1px rgba(79, 70, 229, 0.4);
+        }
+
+        /* スマホ向けの微調整 */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            #result {
+                font-size: 1.5rem;
+            }
+            .container {
+                padding: 30px 20px;
+            }
+            button {
+                font-size: 1.1rem;
+                padding: 14px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>今日の筋トレメニュー</h1>
+        
+        <div class="result-box">
+            <p id="result">ボタンを押して<br>メニューを決定！</p>
+        </div>
+
+        <button id="btn">メニューを決定する</button>
+    </div>
+
+    <script>
+        const menus = [
+            "腕立て伏せ 20回 ×3セット",
+            "スクワット 30回 ×3セット",
+            "腹筋 25回 ×3セット",
+            "プランク 60秒 ×3セット",
+            "ランジ 20回 ×2セット",
+            "ジャンピングスクワット 15回 ×3セット"
+        ];
+
+        const btn = document.getElementById('btn');
+        const resultText = document.getElementById('result');
+        let isAnimating = false;
+
+        btn.addEventListener('click', () => {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            // アニメーションのために一度消す
+            resultText.classList.add('animating');
+
+            setTimeout(() => {
+                // ランダムにメニューを選ぶ
+                const randomIndex = Math.floor(Math.random() * menus.length);
+                let selectedMenu = menus[randomIndex];
+                
+                // もし前回と同じメニューだったら、再度選び直す（連続被り防止）
+                if(selectedMenu === resultText.innerText) {
+                    const newIndex = (randomIndex + 1) % menus.length;
+                    selectedMenu = menus[newIndex];
+                }
+
+                resultText.innerText = selectedMenu;
+
+                // アニメーションで再表示
+                resultText.classList.remove('animating');
+                
+                // ボタンの連続クリック防止を解除
+                setTimeout(() => {
+                    isAnimating = false;
+                }, 300);
+
+            }, 300); // 消えるアニメーションが終わるのを待つ
+        });
+    </script>
+
+</body>
+</html>
